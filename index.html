@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BellChime — для достижений и сосредоточенности</title>
+<meta name="description" content="BellChime — школьное расписание, звонки, домашние задания и скруглённые виджеты. Скачать последнюю версию APK.">
+<link rel="preload" href="shots/screen-1.webp" as="image">
+<style>
+  :root{
+    --bg:#070B0A;
+    --bg-2:#0A1210;
+    --surface:#101816;
+    --surface-2:#16211E;
+    --line:rgba(255,255,255,.08);
+    --text:#E9F1EE;
+    --muted:#8C9B97;
+    --accent:#7FE0C4;
+    --accent-2:#4FAF95;
+    --accent-ink:#08211B;
+    --btn-bg:#7FE0C4;
+    --btn-ink:#08211B;
+    --glow:rgba(127,224,196,.16);
+    --r-lg:32px;
+    --r-md:24px;
+    --r-sm:16px;
+    --shadow:0 30px 80px rgba(0,0,0,.55);
+    color-scheme:dark;
+  }
+  html[data-theme="light"]{
+    --bg:#F3F6F3;
+    --bg-2:#EAF1EC;
+    --surface:#FFFFFF;
+    --surface-2:#F7FAF8;
+    --line:rgba(18,40,32,.09);
+    --text:#121917;
+    --muted:#5E6B66;
+    --accent:#2F5D50;
+    --accent-2:#2F7A63;
+    --accent-ink:#FFFFFF;
+    --btn-bg:#2F5D50;
+    --btn-ink:#FFFFFF;
+    --glow:rgba(47,122,99,.16);
+    --shadow:0 30px 70px rgba(18,40,32,.16);
+    color-scheme:light;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:96px}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Segoe UI",Roboto,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    line-height:1.45;
+    transition:background .35s ease,color .35s ease;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(60% 40% at 85% -5%, var(--glow), transparent 60%),
+      radial-gradient(45% 35% at -5% 25%, var(--glow), transparent 65%),
+      radial-gradient(rgba(127,224,196,.10) 1px, transparent 1px);
+    background-size:auto,auto,22px 22px;
+    opacity:.9;
+  }
+  html[data-theme="light"] body::before{opacity:.55}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  img{display:block;max-width:100%}
+  ::selection{background:var(--accent);color:var(--accent-ink)}
+
+  .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px}
+
+  /* ---------- шапка ---------- */
+  .top{
+    position:sticky;top:16px;z-index:50;margin:16px auto 0;max-width:1180px;
+    padding:0 24px;
+  }
+  .top-in{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:10px 12px 10px 14px;border-radius:22px;
+    background:color-mix(in srgb,var(--surface) 78%,transparent);
+    border:1px solid var(--line);
+    backdrop-filter:blur(18px) saturate(140%);
+    box-shadow:0 10px 30px rgba(0,0,0,.16);
+  }
+  html[data-theme="light"] .top-in{box-shadow:0 10px 30px rgba(18,40,32,.07)}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.02em;font-size:17px}
+  .brand .mark{
+    width:40px;height:40px;border-radius:14px;display:grid;place-items:center;
+    background:linear-gradient(150deg,var(--accent),var(--accent-2));
+    color:var(--accent-ink);box-shadow:0 6px 18px var(--glow);
+  }
+  html[data-theme="light"] .brand .mark{color:#fff}
+  .brand .mark svg{width:24px;height:24px}
+  .top-nav{display:flex;align-items:center;gap:8px}
+  .top-link{
+    padding:9px 14px;border-radius:14px;font-size:13.5px;font-weight:600;color:var(--muted);
+    transition:.2s;
+  }
+  .top-link:hover{color:var(--text);background:var(--surface-2)}
+  .theme-btn{
+    width:42px;height:42px;border-radius:14px;border:1px solid var(--line);
+    display:grid;place-items:center;background:var(--surface-2);transition:.25s;
+  }
+  .theme-btn:hover{transform:rotate(-12deg) scale(1.05)}
+  .theme-btn svg{width:19px;height:19px}
+  .theme-btn .sun{display:none}
+  html[data-theme="light"] .theme-btn .sun{display:block}
+  html[data-theme="light"] .theme-btn .moon{display:none}
+  .mini-cta{
+    display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 18px;border-radius:14px;
+    background:var(--btn-bg);color:var(--btn-ink);font-weight:700;font-size:13.5px;
+    box-shadow:0 8px 20px var(--glow);transition:.22s;
+  }
+  .mini-cta:hover{transform:translateY(-1px);filter:brightness(1.05)}
+  .mini-cta svg{width:16px;height:16px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center;
+    padding:64px 0 44px;
+  }
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;
+    background:var(--surface);border:1px solid var(--line);font-size:12px;font-weight:700;
+    color:var(--muted);letter-spacing:.02em;
+  }
+  .badge .pulse{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--glow)}
+  .badge b{color:var(--text)}
+  h1{
+    font-size:clamp(46px,6.4vw,78px);line-height:.98;letter-spacing:-.045em;
+    font-weight:800;margin-top:18px;
+  }
+  .grad{
+    display:block;font-size:clamp(26px,3.5vw,42px);line-height:1.12;letter-spacing:-.03em;
+    background:linear-gradient(100deg,var(--text) 5%,var(--accent) 65%,var(--accent-2) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    margin-top:8px;font-weight:700;
+  }
+  .lede{color:var(--muted);font-size:16.5px;margin-top:20px;max-width:33em}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{
+    display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;
+    gap:1px;min-height:62px;padding:11px 22px;border-radius:20px;font-weight:700;
+    transition:transform .2s,box-shadow .25s,background .25s;position:relative;overflow:hidden;
+  }
+  .btn small{font-size:11.5px;font-weight:600;opacity:.72;letter-spacing:.01em}
+  .btn-main{background:var(--btn-bg);color:var(--btn-ink);box-shadow:0 16px 34px var(--glow)}
+  .btn-main:hover{transform:translateY(-2px);box-shadow:0 22px 44px var(--glow)}
+  .btn-main::after{
+    content:"";position:absolute;inset:0;transform:translateX(-120%);
+    background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.35) 50%,transparent 80%);
+    animation:shine 5.5s ease-in-out infinite;
+  }
+  @keyframes shine{0%,62%{transform:translateX(-120%)}80%,100%{transform:translateX(120%)}}
+  .btn-ghost{
+    background:var(--surface);color:var(--text);border:1px solid var(--line);
+    box-shadow:0 10px 24px rgba(0,0,0,.12);
+  }
+  .btn-ghost:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--accent)}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;
+    background:var(--surface);border:1px solid var(--line);font-size:12.5px;color:var(--muted);
+    font-weight:600;
+  }
+  .chip svg{width:15px;height:15px;color:var(--accent)}
+
+  /* ---------- коллаж телефонов ---------- */
+  .hero>div{min-width:0}
+  .showcase{position:relative;height:560px;display:flex;align-items:center;justify-content:center;min-width:0;max-width:100%}
+  .halo{
+    position:absolute;width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle,var(--glow) 0%,transparent 65%);
+    filter:blur(6px);
+  }
+  .phone{
+    position:relative;border-radius:32px;padding:7px;background:linear-gradient(165deg,rgba(255,255,255,.16),rgba(255,255,255,.03));
+    border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;
+  }
+  html[data-theme="light"] .phone{background:linear-gradient(165deg,#fff,#e7efea)}
+  .phone::before{
+    content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);
+    width:38%;height:15px;border-radius:99px;background:rgba(0,0,0,.55);z-index:3;
+  }
+  .phone img{width:100%;height:100%;object-fit:cover;border-radius:26px}
+  .p-back{width:206px;height:447px;z-index:1}
+  .p-main{width:238px;height:516px;z-index:3;margin:0 -34px;transform:translateY(-8px)}
+  .p-right{width:206px;height:447px;z-index:2}
+  .phone-wrap{transition:transform .25s ease-out;will-change:transform}
+  .float-tag{
+    position:absolute;z-index:5;display:flex;align-items:center;gap:9px;
+    padding:10px 14px;border-radius:16px;background:color-mix(in srgb,var(--surface) 88%,transparent);
+    border:1px solid var(--line);box-shadow:0 14px 30px rgba(0,0,0,.3);
+    backdrop-filter:blur(12px);font-size:12px;font-weight:700;
+  }
+  .float-tag .ico{width:28px;height:28px;border-radius:10px;display:grid;place-items:center;background:var(--glow);color:var(--accent)}
+  .float-tag .ico svg{width:16px;height:16px}
+  .float-tag span{display:block}
+  .float-tag small{display:block;font-size:10.5px;color:var(--muted);font-weight:600;margin-top:1px}
+  .tag-a{left:-6px;top:64px;animation:bob 6s ease-in-out infinite}
+  .tag-b{right:-8px;bottom:64px;animation:bob 7s ease-in-out infinite reverse}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+  /* ---------- секции ---------- */
+  section{position:relative;z-index:1}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:22px}
+  .sec-head h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.03em;line-height:1.05}
+  .sec-head p{color:var(--muted);font-size:14.5px;max-width:34em;margin-top:8px}
+  .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:800;margin-bottom:10px}
+
+  /* ---------- галерея ---------- */
+  .gallery{padding:26px 0 10px}
+  .rail-wrap{position:relative}
+  .rail{
+    display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;
+    padding:6px 4px 26px;scrollbar-width:none;
+  }
+  .rail::-webkit-scrollbar{display:none}
+  .shot{flex:0 0 auto;width:268px;scroll-snap-align:center}
+  .shot .frame{
+    width:268px;height:580px;border-radius:38px;padding:9px;
+    background:linear-gradient(165deg,rgba(255,255,255,.14),rgba(255,255,255,.02));
+    border:1px solid var(--line);box-shadow:0 24px 54px rgba(0,0,0,.4);
+    transition:transform .3s ease,box-shadow .3s ease;
+  }
+  html[data-theme="light"] .shot .frame{background:linear-gradient(165deg,#fff,#e8f0eb)}
+  .shot:hover .frame{transform:translateY(-6px);box-shadow:0 34px 70px rgba(0,0,0,.45)}
+  .shot img{width:100%;height:100%;object-fit:cover;border-radius:29px}
+  .shot .cap{margin-top:14px;text-align:center;font-size:13px;font-weight:700}
+  .shot .sub{text-align:center;font-size:11.5px;color:var(--muted);margin-top:2px}
+  .arrow{
+    position:absolute;top:calc(50% - 40px);z-index:6;width:50px;height:50px;border-radius:50%;
+    display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);
+    box-shadow:0 12px 26px rgba(0,0,0,.3);transition:.2s;
+  }
+  .arrow:hover{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+  .arrow svg{width:20px;height:20px}
+  .arrow.prev{left:-10px}
+  .arrow.next{right:-10px}
+
+  /* ---------- возможности ---------- */
+  .features{padding:54px 0 20px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:22px;
+    transition:transform .25s ease,border-color .25s ease;
+    position:relative;overflow:hidden;
+  }
+  .card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+  .card .ic{
+    width:48px;height:48px;border-radius:16px;display:grid;place-items:center;
+    background:var(--glow);color:var(--accent);margin-bottom:16px;
+  }
+  .card .ic svg{width:24px;height:24px}
+  .card h3{font-size:16.5px;letter-spacing:-.01em}
+  .card p{font-size:13.5px;color:var(--muted);margin-top:7px}
+  .card .shine{
+    position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;
+    background:var(--glow);opacity:0;transition:.3s;
+  }
+  .card:hover .shine{opacity:1}
+
+  /* ---------- скачать ---------- */
+  .download{padding:54px 0 16px}
+  .dl-card{
+    position:relative;overflow:hidden;border-radius:var(--r-lg);
+    background:linear-gradient(135deg,#17503F 0%,#123C31 58%,#0E2C25 100%);
+    color:#fff;padding:34px;display:flex;align-items:center;justify-content:space-between;gap:28px;
+    box-shadow:0 30px 70px rgba(0,0,0,.35);
+    border:1px solid rgba(255,255,255,.08);
+  }
+  html[data-theme="light"] .dl-card{
+    background:linear-gradient(135deg,#35735E 0%,#2F5D50 55%,#274E43 100%);
+  }
+  .dl-card::before,.dl-card::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.09)}
+  .dl-card::before{width:260px;height:260px;right:-70px;top:-120px}
+  .dl-card::after{width:180px;height:180px;right:120px;bottom:-120px;background:rgba(255,255,255,.06)}
+  .dl-left{position:relative;z-index:2;max-width:34em}
+  .dl-left .eyebrow{color:#B8F3E2}
+  .dl-left h2{font-size:clamp(26px,3.6vw,38px);letter-spacing:-.03em;line-height:1.05}
+  .dl-left p{margin-top:10px;font-size:14px;color:rgba(255,255,255,.78)}
+  .dl-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .dl-meta span{
+    padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.12);
+    font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.08);
+  }
+  .dl-right{position:relative;z-index:2;display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:240px}
+  .dl-btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;height:62px;padding:0 26px;
+    border-radius:20px;background:#fff;color:#0E2C25;font-weight:800;font-size:15px;
+    box-shadow:0 18px 36px rgba(0,0,0,.3);transition:.2s;white-space:nowrap;
+  }
+  .dl-btn:hover{transform:translateY(-2px);box-shadow:0 24px 44px rgba(0,0,0,.36)}
+  .dl-btn svg{width:20px;height:20px}
+  .dl-old{
+    height:52px;border-radius:18px;border:1px solid rgba(255,255,255,.3);color:#fff;
+    font-weight:700;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:8px;
+    transition:.2s;
+  }
+  .dl-old:hover{background:rgba(255,255,255,.12)}
+  .dl-old svg{width:17px;height:17px;transition:transform .3s}
+  .dl-old[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .dl-note{font-size:11.5px;color:rgba(255,255,255,.6);text-align:center}
+
+  /* ---------- прошлые версии ---------- */
+  .old{padding:14px 0 10px}
+  .old-panel{
+    display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .old-panel.open{grid-template-rows:1fr}
+  .old-inner{overflow:hidden}
+  .old-box{
+    margin-top:8px;background:var(--surface);border:1px solid var(--line);
+    border-radius:28px;padding:14px;
+  }
+  .rel{
+    display:flex;align-items:center;gap:16px;padding:14px 16px;border-radius:20px;
+    transition:.2s;
+  }
+  .rel+.rel{margin-top:4px}
+  .rel:hover{background:var(--surface-2)}
+  .rel .v{
+    width:54px;height:54px;flex:0 0 54px;border-radius:17px;display:grid;place-items:center;
+    background:var(--glow);color:var(--accent);font-weight:800;font-size:16px;
+    border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);
+  }
+  .rel .info{flex:1;min-width:0}
+  .rel .info b{font-size:15px}
+  .rel .info span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+  .rel .dl-mini{
+    display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:14px;
+    background:var(--surface-2);border:1px solid var(--line);font-weight:700;font-size:13px;
+    transition:.2s;white-space:nowrap;
+  }
+  .rel .dl-mini:hover{background:var(--btn-bg);color:var(--btn-ink);border-color:transparent}
+  .rel .dl-mini svg{width:16px;height:16px}
+
+  /* ---------- подвал ---------- */
+  footer{padding:54px 0 40px;margin-top:34px;border-top:1px solid var(--line)}
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .foot .left{display:flex;align-items:center;gap:12px}
+  .foot .mark{
+    width:38px;height:38px;border-radius:13px;display:grid;place-items:center;
+    background:linear-gradient(150deg,var(--accent),var(--accent-2));color:var(--accent-ink);
+  }
+  html[data-theme="light"] .foot .mark{color:#fff}
+  .foot .mark svg{width:21px;height:21px}
+  .foot b{font-size:14px}
+  .foot p{font-size:12px;color:var(--muted);margin-top:2px}
+  .foot .right{font-size:12px;color:var(--muted);text-align:right}
+
+  /* ---------- появление ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- адаптив ---------- */
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr;gap:22px;padding-top:42px}
+    .showcase{height:520px}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .dl-card{flex-direction:column;align-items:flex-start;padding:28px}
+    .dl-right{width:100%;min-width:0}
+    .dl-btn{width:100%}
+  }
+  @media (max-width:640px){
+    .wrap,.top{padding:0 14px}
+    .top{top:8px;margin-top:8px}
+    .top-link{display:none}
+    .brand{font-size:15px}
+    .brand .mark{width:36px;height:36px;border-radius:12px}
+    .mini-cta{padding:0 13px}
+    .mini-cta .lbl{display:none}
+    h1{font-size:46px}
+    .hero{padding-top:34px}
+    .showcase{height:390px;width:100%}
+    .p-back{width:118px;height:255px}
+    .p-main{width:142px;height:307px;margin:0 -16px}
+    .p-right{width:118px;height:255px}
+    .halo{width:300px;height:300px}
+    .tag-a{top:12px;left:0}
+    .tag-b{bottom:12px;right:0}
+    .float-tag{padding:8px 11px;font-size:11px}
+    .float-tag .ico{width:24px;height:24px;border-radius:8px}
+    .sec-head{flex-direction:column;align-items:flex-start}
+    .grid{grid-template-columns:1fr}
+    .arrow{display:none}
+    .shot,.shot .frame{width:238px}
+    .shot .frame{height:516px}
+    .rel{gap:11px;padding:12px}
+    .rel .v{width:46px;height:46px;flex:0 0 46px;border-radius:14px;font-size:14px}
+    .rel .info span{font-size:11px}
+    .rel .dl-mini{padding:0 13px;height:40px;font-size:12px}
+    .rel .dl-mini .txt{display:none}
+    .foot{align-items:flex-start;flex-direction:column}
+    .foot .right{text-align:left}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#top" aria-label="BellChime — на главную">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/>
+          <path d="M10.5 19a1.8 1.8 0 0 0 3 0"/>
+        </svg>
+      </span>
+      <span>BellChime</span>
+    </a>
+    <nav class="top-nav">
+      <a class="top-link" href="#screens">Скриншоты</a>
+      <a class="top-link" href="#features">Возможности</a>
+      <a class="top-link" href="#download">Скачать</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Переключить тему">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg>
+      </button>
+      <a class="mini-cta" href="#download">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg>
+        <span class="lbl">Скачать</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <div class="badge"><span class="pulse"></span> Android · <b>версия <span data-latest-version>2.2</span></b></div>
+        <h1>BellChime</h1>
+        <div class="grad">для достижений<br>и сосредоточенности</div>
+        <p class="lede">Школьное расписание, звонки и домашние задания в одном спокойном приложении. День идёт по плану — голова свободна для главного.</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-main" id="heroDownload" href="apk/Bellchime-2.2-release.apk" download>
+            <span>Скачать последнюю версию</span>
+            <small id="heroDownloadMeta">APK · 8,3 МБ · Android 8.0+</small>
+          </a>
+          <button class="btn btn-ghost" id="heroOld" aria-controls="oldPanel" aria-expanded="false">
+            <span>Прошлые версии</span>
+            <small>2.1 и 2.0 · APK</small>
+          </button>
+        </div>
+
+        <div class="hero-meta">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M9 9h6v6H9z"/></svg> Виджеты 5×2 и 2×2</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.2"/><path d="M12 4v8l5 3"/></svg> Звонки и перемены</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg> Данные на устройстве</span>
+        </div>
+      </div>
+
+      <div class="showcase" id="showcase">
+        <div class="halo"></div>
+        <div class="phone-wrap p-back" data-depth="10"><div class="phone"><img src="shots/screen-1.webp" alt="Экран «Сегодня» в тёмной теме"></div></div>
+        <div class="phone-wrap p-main" data-depth="18"><div class="phone"><img src="shots/screen-2.webp" alt="Экран «Сегодня» в светлой теме"></div></div>
+        <div class="phone-wrap p-right" data-depth="12"><div class="phone"><img src="shots/screen-4.webp" alt="Экран «Звонки» в светлой теме"></div></div>
+
+        <div class="float-tag tag-a">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.2"/><path d="M12 8v4.5l3 2"/></svg></span>
+          <span>18 мин<small>до звонка</small></span>
+        </div>
+        <div class="float-tag tag-b">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10.5 19a1.8 1.8 0 0 0 3 0"/></svg></span>
+          <span>4 урока<small>3 перемены</small></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- СКРИНШОТЫ -->
+    <section class="gallery" id="screens">
+      <div class="sec-head reveal">
+        <div>
+          <div class="eyebrow">Показы приложения</div>
+          <h2>Как это выглядит</h2>
+          <p>Тёплая мята, крупные скругления и ничего лишнего. Листайте — внутри всё, что вы увидите в приложении.</p>
+        </div>
+      </div>
+
+      <div class="rail-wrap">
+        <button class="arrow prev" id="railPrev" aria-label="Предыдущий скриншот">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="rail" id="rail">
+          <figure class="shot">
+            <div class="frame"><img src="shots/screen-1.webp" alt="BellChime, экран «Сегодня», тёмная тема" loading="lazy"></div>
+            <figcaption class="cap">Сегодня</figcaption><div class="sub">Тёмная тема</div>
+          </figure>
+          <figure class="shot">
+            <div class="frame"><img src="shots/screen-2.webp" alt="BellChime, экран «Сегодня», светлая тема" loading="lazy"></div>
+            <figcaption class="cap">Сегодня</figcaption><div class="sub">Светлая тема</div>
+          </figure>
+          <figure class="shot">
+            <div class="frame"><img src="shots/screen-3.webp" alt="BellChime, экран «Неделя»" loading="lazy"></div>
+            <figcaption class="cap">Неделя</figcaption><div class="sub">Постоянное расписание</div>
+          </figure>
+          <figure class="shot">
+            <div class="frame"><img src="shots/screen-4.webp" alt="BellChime, экран «Звонки»" loading="lazy"></div>
+            <figcaption class="cap">Звонки</figcaption><div class="sub">Уроки и перемены</div>
+          </figure>
+          <figure class="shot">
+            <div class="frame"><img src="shots/screen-5.webp" alt="BellChime, экран «Настройки»" loading="lazy"></div>
+            <figcaption class="cap">Настройки</figcaption><div class="sub">Темы и акценты</div>
+          </figure>
+          <figure class="shot">
+            <div class="frame"><img src="shots/screen-6.webp" alt="BellChime, виджеты на рабочем столе" loading="lazy"></div>
+            <figcaption class="cap">Виджеты</figcaption><div class="sub">5×2 и 2×2</div>
+          </figure>
+        </div>
+        <button class="arrow next" id="railNext" aria-label="Следующий скриншот">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ВОЗМОЖНОСТИ -->
+    <section class="features" id="features">
+      <div class="sec-head reveal">
+        <div>
+          <div class="eyebrow">Что внутри</div>
+          <h2>Всё для спокойного дня</h2>
+          <p>Приложение помогает держать фокус: расписание перед глазами, звонки вовремя, домашка не теряется.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="card reveal">
+          <div class="shine"></div>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2M11 17.5h2"/></svg></div>
+          <h3>Расписание на любой день</h3>
+          <p>Стрелки по дням и календарь на весь учебный год: от 1 сентября до 31 августа.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="shine"></div>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10.5 19a1.8 1.8 0 0 0 3 0"/></svg></div>
+          <h3>Звонки и перемены</h3>
+          <p>Первый звонок, длительность урока и каждая перемена — настраиваются отдельно.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="shine"></div>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v16H7.5A2.5 2.5 0 0 0 5 21.5z"/><path d="M5 18.5A2.5 2.5 0 0 1 7.5 16H19"/><path d="M9 7.5h6M9 11h4"/></svg></div>
+          <h3>Домашние задания</h3>
+          <p>Записывайте ДЗ на любой день. Отменённые уроки аккуратно зачёркиваются.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="shine"></div>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="3"/><rect x="13" y="3" width="8" height="8" rx="3"/><rect x="3" y="13" width="8" height="8" rx="3"/><rect x="13" y="13" width="8" height="8" rx="3"/></svg></div>
+          <h3>Скруглённые виджеты</h3>
+          <p>5×2 и 2×2: текущий урок, минуты до звонка и ближайшие перемены прямо на столе.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="shine"></div>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3.2a8.8 8.8 0 1 0 0 17.6c1.5 0 2.1-1 2.1-2 0-1.1-.8-1.7-.8-2.7 0-1.1.9-2 2.3-2h1.9A3.9 3.9 0 0 0 21.3 12 8.8 8.8 0 0 0 12 3.2Z"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="7.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg></div>
+          <h3>Три темы и акценты</h3>
+          <p>Основная, белая и чёрная темы; мятный, зелёный, синий и ещё три акцента.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="shine"></div>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 15V4m0 0L8 8m4-4l4 4"/><path d="M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></div>
+          <h3>Резервная копия</h3>
+          <p>Экспорт и импорт расписания в JSON — переносите данные между устройствами.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- СКАЧАТЬ -->
+    <section class="download" id="download">
+      <div class="dl-card reveal">
+        <div class="dl-left">
+          <div class="eyebrow">Загрузка</div>
+          <h2>Скачать BellChime</h2>
+          <p>Последняя версия уже собрана и подписана. Установите APK, разрешив установку из этого источника.</p>
+          <div class="dl-meta">
+            <span>Версия <b data-latest-version>2.2</b></span>
+            <span id="dlDate">7 декабря 2026</span>
+            <span id="dlSize">8,3 МБ</span>
+            <span id="dlAndroid">Android 8.0+</span>
+          </div>
+        </div>
+        <div class="dl-right">
+          <a class="dl-btn" id="mainDownload" href="apk/Bellchime-2.2-release.apk" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 4v11m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg>
+            Скачать последнюю версию
+          </a>
+          <button class="dl-old" id="downloadOld" aria-controls="oldPanel" aria-expanded="false">
+            Прошлые версии
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="dl-note">APK · без установки из магазина</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ПРОШЛЫЕ ВЕРСИИ -->
+    <section class="old" id="old">
+      <div class="old-panel" id="oldPanel">
+        <div class="old-inner">
+          <div class="old-box" id="oldBox">
+            <div class="rel">
+              <div class="v">2.1</div>
+              <div class="info"><b>BellChime 2.1</b><span>7 декабря 2026 · 8,3 МБ · Android 8.0+</span></div>
+              <a class="dl-mini" href="apk/Bellchime-2.1-release.apk" download>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 4v11m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg><span class="txt">Скачать</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="left">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10.5 19a1.8 1.8 0 0 0 3 0"/></svg>
+      </span>
+      <div><b>BellChime</b><p>для достижений и сосредоточенности</p></div>
+    </div>
+    <div class="right">Android · APK<br>© <span id="year">2026</span> BellChime</div>
+  </div>
+</footer>
+
+<script src="releases.js"></script>
+<script>
+(function(){
+  var data = window.BELLCHIME_RELEASES || [];
+  var latest = data.filter(function(r){ return r.latest; })[0] || data[0];
+  var old = data.filter(function(r){ return r !== latest; });
+
+  function sizeText(s){ return s ? s : ""; }
+
+  /* подставляем последнюю версию во все места */
+  if (latest) {
+    document.querySelectorAll('[data-latest-version]').forEach(function(el){ el.textContent = latest.version; });
+    var heroLink = document.getElementById('heroDownload');
+    var mainLink = document.getElementById('mainDownload');
+    if (heroLink) heroLink.href = latest.file;
+    if (mainLink) mainLink.href = latest.file;
+    var meta = document.getElementById('heroDownloadMeta');
+    if (meta) meta.textContent = 'APK · ' + latest.size + ' · ' + latest.android;
+    var d = document.getElementById('dlDate'); if (d) d.textContent = latest.date;
+    var s = document.getElementById('dlSize'); if (s) s.textContent = latest.size;
+    var a = document.getElementById('dlAndroid'); if (a) a.textContent = latest.android;
+  }
+
+  /* список прошлых версий */
+  var box = document.getElementById('oldBox');
+  if (box) {
+    box.innerHTML = '';
+    old.forEach(function(r){
+      var row = document.createElement('div');
+      row.className = 'rel';
+      row.innerHTML =
+        '<div class="v">' + r.version + '</div>' +
+        '<div class="info"><b>BellChime ' + r.version + '</b><span>' + r.date + ' · ' + r.size + ' · ' + r.android + '</span></div>' +
+        '<a class="dl-mini" href="' + r.file + '" download>' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 4v11m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg>' +
+          '<span class="txt">Скачать</span></a>';
+      box.appendChild(row);
+    });
+    if (!old.length) {
+      box.innerHTML = '<div class="rel"><div class="info"><b>Пока только одна версия</b><span>Она уже доступна в загрузке выше.</span></div></div>';
+    }
+  }
+
+  /* раскрытие прошлых версий */
+  var panel = document.getElementById('oldPanel');
+  var triggers = [document.getElementById('heroOld'), document.getElementById('downloadOld')];
+  function setOpen(open, scroll){
+    if (!panel) return;
+    panel.classList.toggle('open', open);
+    triggers.forEach(function(t){ if (t) t.setAttribute('aria-expanded', open ? 'true' : 'false'); });
+    if (open && scroll) {
+      setTimeout(function(){ document.getElementById('old').scrollIntoView({behavior:'smooth', block:'center'}); }, 120);
+    }
+  }
+  triggers.forEach(function(t){
+    if (!t) return;
+    t.addEventListener('click', function(){
+      var isOpen = panel.classList.contains('open');
+      setOpen(!isOpen, true);
+    });
+  });
+
+  /* тема */
+  var root = document.documentElement;
+  var saved = null;
+  try { saved = localStorage.getItem('bellchime-theme'); } catch(e){}
+  if (saved) root.setAttribute('data-theme', saved);
+  var tb = document.getElementById('themeBtn');
+  if (tb) tb.addEventListener('click', function(){
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('bellchime-theme', next); } catch(e){}
+  });
+
+  /* карусель */
+  var rail = document.getElementById('rail');
+  var prev = document.getElementById('railPrev');
+  var next = document.getElementById('railNext');
+  function step(){ return rail ? Math.max(280, rail.clientWidth * 0.7) : 280; }
+  if (rail && prev && next) {
+    prev.addEventListener('click', function(){ rail.scrollBy({left:-step(), behavior:'smooth'}); });
+    next.addEventListener('click', function(){ rail.scrollBy({left:step(), behavior:'smooth'}); });
+  }
+
+  /* появление секций */
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, {threshold:.12});
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* лёгкий параллакс коллажа */
+  var showcase = document.getElementById('showcase');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (showcase && !reduce) {
+    showcase.addEventListener('mousemove', function(e){
+      var r = showcase.getBoundingClientRect();
+      var dx = (e.clientX - r.left) / r.width - .5;
+      var dy = (e.clientY - r.top) / r.height - .5;
+      showcase.querySelectorAll('[data-depth]').forEach(function(el){
+        var d = parseInt(el.getAttribute('data-depth'), 10);
+        el.style.transform = 'translate(' + (dx * d) + 'px,' + (dy * d) + 'px)';
+      });
+    });
+    showcase.addEventListener('mouseleave', function(){
+      showcase.querySelectorAll('[data-depth]').forEach(function(el){ el.style.transform = ''; });
+    });
+  }
+
+  var y = document.getElementById('year');
+  if (y) y.textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+﻿/* ============================================================
+   BellChime — список версий
+   ------------------------------------------------------------
+   ЧТОБЫ ВЫПУСТИТЬ НОВУЮ ВЕРСИЮ:
+   1. Положите новый APK в папку  apk/
+   2. Добавьте объект ПЕРВЫМ в массив releases ниже.
+   3. У прошлой версии уберите  latest: true  (или удалите поле).
+   Сайт сам подставит новую версию в кнопку «Скачать последнюю
+   версию», а старую уберёт в «Прошлые версии».
+   ============================================================ */
+
+window.BELLCHIME_RELEASES = [
+  {
+    version: "2.7",
+    file: "https://github.com/Ufotin/bellchime/releases/download/v2.7/Bellchime-2.7-release.apk",
+    size: "8,3 МБ",
+    date: "8 декабря 2026",
+    android: "Android 8.0+",
+    latest: true,
+    note: "Тестовая: аккаунт, аватар, виджеты"
+  },
+  {
+    version: "2.6",
+    file: "apk/Bellchime-2.6-release.apk",
+    size: "8,3 МБ",
+    date: "8 декабря 2026",
+    android: "Android 8.0+",
+    note: "Ник, аватар и вход по желанию"
+  },
+  {
+    version: "2.5",
+    file: "apk/Bellchime-2.5-release.apk",
+    size: "8,3 МБ",
+    date: "8 декабря 2026",
+    android: "Android 8.0+",
+    note: "Синхронизация данных"
+  },
+  {
+    version: "2.4",
+    file: "apk/Bellchime-2.4-release.apk",
+    size: "8,3 МБ",
+    date: "8 декабря 2026",
+    android: "Android 8.0+",
+    note: "Регистрация и вход"
+  },
+  {
+    version: "2.3",
+    file: "apk/Bellchime-2.3-release.apk",
+    size: "8,3 МБ",
+    date: "8 декабря 2026",
+    android: "Android 8.0+",
+    note: "Новый экран настроек"
+  },
+  {
+    version: "2.2",
+    file: "apk/Bellchime-2.2-release.apk",
+    size: "8,3 МБ",
+    date: "7 декабря 2026",
+    android: "Android 8.0+",
+    note: "Предыдущая стабильная"
+  },
+  {
+    version: "2.1",
+    file: "apk/Bellchime-2.1-release.apk",
+    size: "8,3 МБ",
+    date: "7 декабря 2026",
+    android: "Android 8.0+",
+    note: "Старая версия"
+  },
+  {
+    version: "2.0",
+    file: "apk/Bellchime-2.0-release.apk",
+    size: "8,3 МБ",
+    date: "7 декабря 2026",
+    android: "Android 8.0+",
+    note: "Первая публичная сборка"
+  }
+];
