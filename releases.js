@@ -21,7 +21,7 @@ window.BELLCHIME_RELEASES = [
   },
   {
     version: "2.6",
-    file: "apk/Bellchime-2.6-release.apk",
+    file: "https://github.com/Ufotin/bellchime/releases/download/v2.7/Bellchime-2.6-release.apk",
     size: "8,3 МБ",
     date: "8 декабря 2026",
     android: "Android 8.0+",
@@ -29,7 +29,7 @@ window.BELLCHIME_RELEASES = [
   },
   {
     version: "2.5",
-    file: "apk/Bellchime-2.5-release.apk",
+    file: "https://github.com/Ufotin/bellchime/releases/download/v2.7/Bellchime-2.5-release.apk",
     size: "8,3 МБ",
     date: "8 декабря 2026",
     android: "Android 8.0+",
@@ -37,7 +37,7 @@ window.BELLCHIME_RELEASES = [
   },
   {
     version: "2.4",
-    file: "apk/Bellchime-2.4-release.apk",
+    file: "https://github.com/Ufotin/bellchime/releases/download/v2.7/Bellchime-2.4-release.apk",
     size: "8,3 МБ",
     date: "8 декабря 2026",
     android: "Android 8.0+",
@@ -45,7 +45,7 @@ window.BELLCHIME_RELEASES = [
   },
   {
     version: "2.3",
-    file: "apk/Bellchime-2.3-release.apk",
+    file: "https://github.com/Ufotin/bellchime/releases/download/v2.7/Bellchime-2.3-release.apk",
     size: "8,3 МБ",
     date: "8 декабря 2026",
     android: "Android 8.0+",
@@ -53,7 +53,7 @@ window.BELLCHIME_RELEASES = [
   },
   {
     version: "2.2",
-    file: "apk/Bellchime-2.2-release.apk",
+    file: "https://github.com/Ufotin/bellchime/releases/download/v2.7/Bellchime-2.2-release.apk",
     size: "8,3 МБ",
     date: "7 декабря 2026",
     android: "Android 8.0+",
@@ -61,7 +61,7 @@ window.BELLCHIME_RELEASES = [
   },
   {
     version: "2.1",
-    file: "apk/Bellchime-2.1-release.apk",
+    file: "https://github.com/Ufotin/bellchime/releases/download/v2.7/Bellchime-2.1-release.apk",
     size: "8,3 МБ",
     date: "7 декабря 2026",
     android: "Android 8.0+",
@@ -69,7 +69,7 @@ window.BELLCHIME_RELEASES = [
   },
   {
     version: "2.0",
-    file: "apk/Bellchime-2.0-release.apk",
+    file: "https://github.com/Ufotin/bellchime/releases/download/v2.7/Bellchime-2.0-release.apk",
     size: "8,3 МБ",
     date: "7 декабря 2026",
     android: "Android 8.0+",
