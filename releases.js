@@ -11,12 +11,20 @@
 
 window.BELLCHIME_RELEASES = [
   {
+    version: "3.1",
+    file: "https://github.com/Ufotin/bellchime/releases/download/v3.1/Bellchime-3.1-release.apk",
+    size: "8,4 МБ",
+    date: "9 декабря 2026",
+    android: "Android 8.0+",
+    latest: true,
+    note: "Исправлен тёмный текст на входе и реальный номер версии"
+  },
+  {
     version: "3.0",
     file: "https://github.com/Ufotin/bellchime/releases/download/v3.0/Bellchime-3.0-release.apk",
     size: "8,4 МБ",
     date: "9 декабря 2026",
     android: "Android 8.0+",
-    latest: true,
     note: "Онбординг со страной, автоподтверждение кода, защита данных при смене аккаунта"
   },
   {
