@@ -11,12 +11,20 @@
 
 window.BELLCHIME_RELEASES = [
   {
+    version: "4.1",
+    file: "https://github.com/Ufotin/bellchime/releases/download/v4.1/Bellchime-4.1-release.apk",
+    size: "8,4 МБ",
+    date: "9 декабря 2026",
+    android: "Android 8.0+",
+    latest: true,
+    note: "Новый экран «Аккаунт»: профиль, действия списком, статус синхронизации"
+  },
+  {
     version: "4.0",
     file: "https://github.com/Ufotin/bellchime/releases/download/v4.0/Bellchime-4.0-release.apk",
     size: "8,4 МБ",
     date: "9 декабря 2026",
     android: "Android 8.0+",
-    latest: true,
     note: "API перенесён с Netlify на Vercel"
   },
   {
