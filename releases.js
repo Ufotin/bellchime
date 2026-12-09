@@ -11,12 +11,20 @@
 
 window.BELLCHIME_RELEASES = [
   {
+    version: "4.0",
+    file: "https://github.com/Ufotin/bellchime/releases/download/v4.0/Bellchime-4.0-release.apk",
+    size: "8,4 МБ",
+    date: "9 декабря 2026",
+    android: "Android 8.0+",
+    latest: true,
+    note: "API перенесён с Netlify на Vercel"
+  },
+  {
     version: "3.2",
     file: "https://github.com/Ufotin/bellchime/releases/download/v3.2/Bellchime-3.2-release.apk",
     size: "8,4 МБ",
     date: "9 декабря 2026",
     android: "Android 8.0+",
-    latest: true,
     note: "Исправлены таймауты входа в мобильных сетях (IPv4), понятные ошибки сети"
   },
   {
