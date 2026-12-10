@@ -11,12 +11,20 @@
 
 window.BELLCHIME_RELEASES = [
   {
+    version: "5.2",
+    file: "https://github.com/Ufotin/bellchime/releases/download/v5.2/Bellchime-5.2-release.apk",
+    size: "22,5 МБ",
+    date: "11 декабря 2026",
+    android: "Android 8.0+",
+    latest: true,
+    note: "Домашка и дедлайны, тихие часы, системная тема, обновления, PDF и импорт, облако, безопасность аккаунта"
+  },
+  {
     version: "5.1",
     file: "https://github.com/Ufotin/bellchime/releases/download/v5.1/Bellchime-5.1-release.apk",
     size: "8,5 МБ",
     date: "10 декабря 2026",
     android: "Android 8.0+",
-    latest: true,
     note: "Новый интерфейс аккаунта и профиля, настройки с поиском; исправлены ошибки"
   },
   {
