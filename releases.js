@@ -11,12 +11,20 @@
 
 window.BELLCHIME_RELEASES = [
   {
+    version: "5.6",
+    file: "https://github.com/Ufotin/bellchime/releases/download/v5.6/Bellchime-5.6-release.apk",
+    size: "22,5 МБ",
+    date: "15 декабря 2026",
+    android: "Android 8.0+",
+    latest: true,
+    note: "Подтверждение телефона бесплатно по коду на почту; вход по подтверждённому номеру"
+  },
+  {
     version: "5.5",
     file: "https://github.com/Ufotin/bellchime/releases/download/v5.5/Bellchime-5.5-release.apk",
     size: "22,5 МБ",
     date: "13 декабря 2026",
     android: "Android 8.0+",
-    latest: true,
     note: "Прошлая и следующая неделя, отдельная страница предметов, сохранённые учителя, SMS-подтверждение номера"
   },
   {
