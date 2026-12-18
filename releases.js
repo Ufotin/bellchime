@@ -11,12 +11,20 @@
 
 window.BELLCHIME_RELEASES = [
   {
+    version: "5.8",
+    file: "https://github.com/Ufotin/bellchime/releases/download/v5.8/Bellchime-5.8-release.apk",
+    size: "22,6 МБ",
+    date: "18 декабря 2026",
+    android: "Android 8.0+",
+    latest: true,
+    note: "Вкладка «Домашка» вместо «Изменений», правка расписания в «Сегодня», анимации по всему приложению"
+  },
+  {
     version: "5.7",
     file: "https://github.com/Ufotin/bellchime/releases/download/v5.7/Bellchime-5.7-release.apk",
     size: "22,6 МБ",
     date: "16 декабря 2026",
     android: "Android 8.0+",
-    latest: true,
     note: "«Неделя» в центре меню, домашка с вложениями и чек-листом, поиск, импорт .ics, профили, 2FA, точные напоминания и слои уроков"
   },
   {
