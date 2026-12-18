@@ -11,12 +11,20 @@
 
 window.BELLCHIME_RELEASES = [
   {
+    version: "5.10",
+    file: "https://github.com/Ufotin/bellchime/releases/download/v5.10/Bellchime-5.10-release.apk",
+    size: "22,7 МБ",
+    date: "18 декабря 2026",
+    android: "Android 8.0+",
+    latest: true,
+    note: "Убран тёмный глоу в белой теме, ползунок серости действует на чёрные акценты, светлые буквы в тёмной теме, объём в «Домашке», звонки с длительностью урока сверху"
+  },
+  {
     version: "5.9",
     file: "https://github.com/Ufotin/bellchime/releases/download/v5.9/Bellchime-5.9-release.apk",
     size: "22,7 МБ",
     date: "18 декабря 2026",
     android: "Android 8.0+",
-    latest: true,
     note: "Объём в белой теме, ползунок серости для неё, глоу не пропадает при переходах, новый дизайн звонков, резервной копии и оформления"
   },
   {
