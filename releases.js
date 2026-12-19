@@ -11,12 +11,36 @@
 
 window.BELLCHIME_RELEASES = [
   {
+    version: "5.13",
+    file: "https://github.com/Ufotin/bellchime/releases/download/v5.13/Bellchime-5.13-release.apk",
+    size: "22,7 МБ",
+    date: "19 декабря 2026",
+    android: "Android 8.0+",
+    latest: true,
+    note: "Числа дней недели и мини-карточек предпросмотра по центру, обводка выбранного акцента темнее цвета, авто-тема для светлой и тёмной тем, кружок уведомления ниже"
+  },
+  {
+    version: "5.12",
+    file: "https://github.com/Ufotin/bellchime/releases/download/v5.12/Bellchime-5.12-release.apk",
+    size: "22,7 МБ",
+    date: "19 декабря 2026",
+    android: "Android 8.0+",
+    note: "Без серых плашек в диалогах, без экспорта PNG, домашка на следующий учебный день, круглый бейдж, поле длительности урока 5–120 и «Сохранить», без «Праздников», светлее акценты цветной темы днём"
+  },
+  {
+    version: "5.11",
+    file: "https://github.com/Ufotin/bellchime/releases/download/v5.11/Bellchime-5.11-release.apk",
+    size: "22,7 МБ",
+    date: "18 декабря 2026",
+    android: "Android 8.0+",
+    note: "Правка недели в «Сегодня», карточка «Завтра», голосовой ввод домашки, фильтры и чек-лист, звонки с пресетами, класс плитками, авто-тема для цветной темы"
+  },
+  {
     version: "5.10",
     file: "https://github.com/Ufotin/bellchime/releases/download/v5.10/Bellchime-5.10-release.apk",
     size: "22,7 МБ",
     date: "18 декабря 2026",
     android: "Android 8.0+",
-    latest: true,
     note: "Убран тёмный глоу в белой теме, ползунок серости действует на чёрные акценты, светлые буквы в тёмной теме, объём в «Домашке», звонки с длительностью урока сверху"
   },
   {
