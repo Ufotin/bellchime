@@ -11,12 +11,20 @@
 
 window.BELLCHIME_RELEASES = [
   {
+    version: "5.14",
+    file: "https://github.com/Ufotin/bellchime/releases/download/v5.14/Bellchime-5.14-release.apk",
+    size: "22,7 МБ",
+    date: "20 декабря 2026",
+    android: "Android 8.0+",
+    latest: true,
+    note: "Новый дизайн «Четвертей» и «Записанных предметов»: плитки четвертей с прогрессом, карточки каникул и предметов, аккуратные поля и кнопки без чёрных обводок"
+  },
+  {
     version: "5.13",
     file: "https://github.com/Ufotin/bellchime/releases/download/v5.13/Bellchime-5.13-release.apk",
     size: "22,7 МБ",
     date: "20 декабря 2026",
     android: "Android 8.0+",
-    latest: true,
     note: "Дни недели следуют за выбором недели, д/з только в «Домашке», просмотр вложений, настройка «Чеклист» (выкл.), авто-тема под предпросмотром, обводка акцента темнее, ровные числа и ниже кружок уведомления"
   },
   {
